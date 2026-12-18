@@ -1,0 +1,13 @@
+# B. All municipalities of one year (basis of ranking and comparison; never returned raw).
+SELECT ?obs ?mun ?op ?opname ?total ?gridusage ?metering ?energy ?charge ?aidfee WHERE {
+  VALUES ?cat { {{category}} }
+  VALUES ?prod { {{product}} }
+  VALUES ?period { {{periods}} }
+  GRAPH <https://lindas.admin.ch/elcom/electricityprice> {
+    ?obs d:municipality ?mun ; d:category ?cat ; d:product ?prod ;
+         d:period ?period ; d:operator ?op ; d:total ?total ;
+         d:gridusage ?gridusage ; d:energy ?energy ; d:charge ?charge ; d:aidfee ?aidfee .
+    OPTIONAL { ?obs d:meteringrate ?metering }
+    ?op schema:name ?opname .
+  }
+}

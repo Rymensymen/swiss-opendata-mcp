@@ -1,0 +1,5 @@
+# D. Postal codes per municipality (graph territorial, loaded once).
+SELECT ?mun ?plz WHERE {
+  GRAPH <https://lindas.admin.ch/territorial> { ?mun schema:postalCode ?plz }
+  FILTER(STRSTARTS(STR(?mun), "https://ld.admin.ch/municipality/"))
+}

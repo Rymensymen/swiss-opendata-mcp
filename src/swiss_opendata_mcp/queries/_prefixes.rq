@@ -1,0 +1,4 @@
+PREFIX d: <https://energy.ld.admin.ch/elcom/electricityprice/dimension/>
+PREFIX cube: <https://cube.link/>
+PREFIX schema: <http://schema.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>

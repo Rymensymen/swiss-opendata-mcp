@@ -1,0 +1,7 @@
+# D. Municipality names, BFS numbers and cantons from the BFS register (loaded once).
+SELECT DISTINCT ?mun ?name ?bfs ?canton WHERE {
+  GRAPH <https://lindas.admin.ch/fso/register> {
+    ?mun a <https://schema.ld.admin.ch/Municipality> ; schema:name ?name ; schema:identifier ?bfs .
+    OPTIONAL { ?mun schema:containedInPlace ?canton . FILTER(STRSTARTS(STR(?canton), "https://ld.admin.ch/canton/")) }
+  }
+}

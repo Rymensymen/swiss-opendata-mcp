@@ -1,0 +1,9 @@
+# E. Which operator supplies which municipality in one year (H4, standard).
+SELECT DISTINCT ?mun ?op WHERE {
+  VALUES ?period { {{periods}} }
+  GRAPH <https://lindas.admin.ch/elcom/electricityprice> {
+    ?obs d:municipality ?mun ; d:operator ?op ; d:period ?period ;
+         d:category <https://energy.ld.admin.ch/elcom/electricityprice/category/H4> ;
+         d:product <https://energy.ld.admin.ch/elcom/electricityprice/product/standard> .
+  }
+}

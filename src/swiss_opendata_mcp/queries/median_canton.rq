@@ -1,0 +1,17 @@
+# C. Cantonal median per year (cube electricityprice-canton).
+SELECT ?canton ?period ?total ?gridusage ?metering ?energy ?charge ?aidfee WHERE {
+  VALUES ?canton { {{cantons}} }
+  VALUES ?cat { {{category}} }
+  VALUES ?prod { {{product}} }
+  VALUES ?period { {{periods}} }
+  GRAPH <https://lindas.admin.ch/elcom/electricityprice> {
+    <https://energy.ld.admin.ch/elcom/electricityprice-canton> cube:observationSet ?set .
+    ?set cube:observation ?obs .
+    ?obs d:canton ?canton ; d:category ?cat ; d:product ?prod ; d:period ?period ; d:total ?total .
+    OPTIONAL { ?obs d:gridusage ?gridusage }
+    OPTIONAL { ?obs d:meteringrate ?metering }
+    OPTIONAL { ?obs d:energy ?energy }
+    OPTIONAL { ?obs d:charge ?charge }
+    OPTIONAL { ?obs d:aidfee ?aidfee }
+  }
+} ORDER BY ?canton ?period

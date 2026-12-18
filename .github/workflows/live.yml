@@ -1,0 +1,45 @@
+name: Live gold questions
+
+# Runs G1-G8 against the real LINDAS endpoint. A failure means ElCom changed data or structure,
+# or a new dependency release broke a fresh install; it opens an issue instead of turning main red.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Fresh install with latest allowed dependencies
+        run: uv sync --upgrade
+      - name: Gold questions against LINDAS
+        id: gold
+        env:
+          OPENDATA_MCP_CACHE: "off"
+        run: uv run pytest -m live -v 2>&1 | tee live.log
+      - name: Open an issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "The weekly live run of the gold questions failed on $(date -u +%F)."
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo '```'
+            tail -n 60 live.log || true
+            echo '```'
+            echo
+            echo "If ElCom corrected data, update the expected values in tests/golden.py with the new date."
+          } > body.md
+          gh issue create --title "Live gold questions failed ($(date -u +%F))" --body-file body.md

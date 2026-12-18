@@ -1,0 +1,8 @@
+# F. Years available in the Swiss median cube (cheap way to find the latest tariff year).
+SELECT DISTINCT ?period WHERE {
+  GRAPH <https://lindas.admin.ch/elcom/electricityprice> {
+    <https://energy.ld.admin.ch/elcom/electricityprice-swiss> cube:observationSet ?set .
+    ?set cube:observation ?obs .
+    ?obs d:period ?period .
+  }
+} ORDER BY ?period

@@ -1,0 +1,15 @@
+# local working notes, not part of the published project
+PLAN.md
+erkundung/
+
+__pycache__/
+*.py[cod]
+.venv*/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+.coverage
+.env

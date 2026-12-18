@@ -1,0 +1,16 @@
+# A. Tariff time series of one or more municipalities (all operators).
+SELECT ?obs ?mun ?period ?op ?opname ?total ?gridusage ?metering ?energy ?charge ?aidfee ?gridname ?energyname WHERE {
+  VALUES ?mun { {{municipalities}} }
+  VALUES ?cat { {{category}} }
+  VALUES ?prod { {{product}} }
+  VALUES ?period { {{periods}} }
+  GRAPH <https://lindas.admin.ch/elcom/electricityprice> {
+    ?obs d:municipality ?mun ; d:category ?cat ; d:product ?prod ;
+         d:period ?period ; d:operator ?op ; d:total ?total ;
+         d:gridusage ?gridusage ; d:energy ?energy ; d:charge ?charge ; d:aidfee ?aidfee .
+    OPTIONAL { ?obs d:meteringrate ?metering }
+    OPTIONAL { ?obs d:gridusagename ?gridname }
+    OPTIONAL { ?obs d:energyname ?energyname }
+    ?op schema:name ?opname .
+  }
+} ORDER BY ?mun ?period ?opname

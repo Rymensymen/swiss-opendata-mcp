@@ -1,0 +1,6 @@
+# F. Cube metadata: last modification date (data_as_of).
+SELECT ?cube ?modified WHERE {
+  GRAPH <https://lindas.admin.ch/elcom/electricityprice> {
+    ?cube a cube:Cube ; schema:dateModified ?modified .
+  }
+}

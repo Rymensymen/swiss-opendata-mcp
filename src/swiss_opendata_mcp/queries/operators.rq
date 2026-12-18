@@ -1,0 +1,8 @@
+# E. Grid operators in the ElCom graph (loaded once).
+SELECT ?op ?name ?uid ?url WHERE {
+  GRAPH <https://lindas.admin.ch/elcom/electricityprice> {
+    ?op a schema:Organization ; schema:name ?name .
+    OPTIONAL { ?op schema:identifier ?uid . FILTER(isLiteral(?uid)) }
+    OPTIONAL { ?op schema:url ?url }
+  }
+}

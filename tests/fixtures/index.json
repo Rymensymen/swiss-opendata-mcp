@@ -1,0 +1,25 @@
+{
+  "recorded": "2026-12-18",
+  "endpoint": "https://ld.admin.ch/query",
+  "queries": {
+    "85b11bc6e7ce6a03": "# F. Years available in the Swiss median cube (cheap way to find the latest tariff year).",
+    "b989e76532f477fe": "# D. Postal codes per municipality (graph territorial, loaded once).",
+    "133311b94911dd1d": "# E. Grid operators in the ElCom graph (loaded once).",
+    "184b683b62ab85f0": "# D. Municipality names, BFS numbers and cantons from the BFS register (loaded once).",
+    "49b844b9c66a52cf": "# E. Which operator supplies which municipality in one year (H4, standard).",
+    "b7258f14e6463b69": "# F. Cube metadata: last modification date (data_as_of).",
+    "e08a2127d6a34ae0": "# A. Tariff time series of one or more municipalities (all operators).",
+    "97acea1d7080f4f3": "# A. Tariff time series of one or more municipalities (all operators).",
+    "42b48d2af362a73f": "# A. Tariff time series of one or more municipalities (all operators).",
+    "ed95851dd9b01c65": "# A. Tariff time series of one or more municipalities (all operators).",
+    "6b2a4bb0a2d7d6fe": "# A. Tariff time series of one or more municipalities (all operators).",
+    "d34391b1b26f2251": "# A. Tariff time series of one or more municipalities (all operators).",
+    "1ece740d2b1e996a": "# C. Swiss median per year (cube electricityprice-swiss).",
+    "4623920d44da6c64": "# C. Swiss median per year (cube electricityprice-swiss).",
+    "ad612b2bf1090ed0": "# C. Cantonal median per year (cube electricityprice-canton).",
+    "2aec382c4b29cae2": "# B. All municipalities of one year (basis of ranking and comparison; never returned raw).",
+    "982df8cb363e51ff": "# C. Swiss median per year (cube electricityprice-swiss).",
+    "09de8563087d1e8d": "# C. Cantonal median per year (cube electricityprice-canton).",
+    "33620811520c49bc": "# A. Tariff time series of one or more municipalities (all operators)."
+  }
+}
